@@ -7,6 +7,7 @@ from io import BytesIO
 import json
 import logging
 import math
+import os
 import re
 import shutil
 import sqlite3
@@ -173,6 +174,9 @@ class KnowledgeBase:
             import fitz  # type: ignore
             import pytesseract  # type: ignore
             from PIL import Image  # type: ignore
+            tesseract_path = settings.tesseract_cmd or os.getenv("TESSERACT_CMD") or shutil.which("tesseract")
+            if tesseract_path:
+                pytesseract.pytesseract.tesseract_cmd = tesseract_path
             document = fitz.open(path)
             pixmap = document[page_number - 1].get_pixmap(matrix=fitz.Matrix(1.5, 1.5), alpha=False)
             image = Image.frombytes("RGB", [pixmap.width, pixmap.height], pixmap.samples)

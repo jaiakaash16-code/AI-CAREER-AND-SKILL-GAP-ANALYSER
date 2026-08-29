@@ -25,6 +25,7 @@ class Settings:
     top_k: int = int(os.getenv("TOP_K", "10"))
     ocr_enabled: bool = os.getenv("OCR_ENABLED", "true").lower() in {"1", "true", "yes"}
     ocr_language: str = os.getenv("OCR_LANGUAGE", "eng")
+    tesseract_cmd: str = os.getenv("TESSERACT_CMD", "")
 
 
 settings = Settings()

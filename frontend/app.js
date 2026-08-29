@@ -1,4 +1,4 @@
-const API_BASE = 'http://127.0.0.1:8001';
+const API_BASE = window.location.origin;
 
 const form = document.getElementById('profile-form');
 const resultsSection = document.getElementById('results');

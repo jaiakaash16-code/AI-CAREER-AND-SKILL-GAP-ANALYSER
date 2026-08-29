@@ -6,8 +6,11 @@ from typing import Any, Dict, List, Optional
 
 import tempfile
 
+from pathlib import Path
+
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from .job import JobDescription
@@ -48,20 +51,30 @@ class ChatInput(SearchInput):
     pass
 
 
+_FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+
 app = FastAPI(title="AI Career & Skill Gap Analyzer")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:8000", "http://127.0.0.1:8000", "null"],
+    allow_origins=["*"],
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 knowledge_base = KnowledgeBase()
 
+if _FRONTEND_DIR.is_dir():
+    app.mount("/static", StaticFiles(directory=str(_FRONTEND_DIR)), name="static")
 
-@app.get("/")
-def health() -> Dict[str, str]:
-    return {"status": "ok", "message": "AI Career & Skill Gap Analyzer is running"}
+
+from fastapi.responses import HTMLResponse
+
+@app.get("/", response_class=HTMLResponse)
+def serve_frontend():
+    index_path = _FRONTEND_DIR / "index.html"
+    if index_path.is_file():
+        return index_path.read_text(encoding="utf-8")
+    return HTMLResponse("<h1>AI Career & Skill Gap Analyzer</h1><p>Frontend not found.</p>", status_code=200)
 
 
 @app.get("/health")
