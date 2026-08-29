@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Career & Skill Gap Analyzer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>AI Career & Skill Gap Analyzer</h1>
+        <p>Compare your skills with a target role and get a personalized career plan.</p>
+      </header>
+
+      <section class="card knowledge-card">
+        <div class="section-heading">
+          <div><p class="eyebrow">LOCAL PDF KNOWLEDGE BASE</p><h2>Ask your documents</h2></div>
+          <span id="kb-health" class="status-dot">Checking storage...</span>
+        </div>
+        <label class="upload-box" for="pdfFiles">Drop PDFs here or choose files
+          <input type="file" id="pdfFiles" accept="application/pdf,.pdf" multiple />
+        </label>
+        <p id="pdf-status" class="resume-status">PDFs are processed locally and cited by page.</p>
+        <div id="document-list" class="document-list"></div>
+        <div class="chat-row">
+          <input type="text" id="question" placeholder="What does the document say about..." />
+          <button type="button" id="ask-question">Ask</button>
+        </div>
+        <div id="chat-result" class="result-box hidden"></div>
+      </section>
+
+      <form id="profile-form" class="card">
+        <div class="grid">
+          <label>
+            Name
+            <input type="text" id="name" required />
+          </label>
+          <label>
+            Email
+            <input type="email" id="email" required />
+          </label>
+        </div>
+
+        <div class="grid">
+          <label>
+            Skills
+            <input type="text" id="skills" />
+          </label>
+          <label>
+            Job Title
+            <input type="text" id="jobTitle" value="Python Developer" required />
+          </label>
+        </div>
+
+        <div class="grid">
+          <label>
+            Company
+            <input type="text" id="company" value="Example Technologies" required />
+          </label>
+          <label>
+            Required Skills
+            <input type="text" id="jobSkills" value="Python, SQL, Git, REST APIs, FastAPI, Docker" required />
+          </label>
+        </div>
+
+        <div class="grid">
+          <label>
+            Experience
+            <textarea id="experience"></textarea>
+          </label>
+          <label>
+            Projects
+            <textarea id="projects"></textarea>
+          </label>
+        </div>
+
+        <div class="grid upload-row">
+          <label class="upload-box">
+            Upload Resume (PDF or TXT)
+            <input type="file" id="resumeFile" accept=".pdf,.txt" />
+          </label>
+        </div>
+
+        <p id="resume-status" class="resume-status">Upload a resume to fill in available details automatically. Missing fields can be completed manually.</p>
+
+        <button type="submit">Analyze my profile</button>
+      </form>
+
+      <section id="results" class="card hidden">
+        <h2>Career Match Report</h2>
+        <div class="dashboard">
+          <div class="panel">
+            <h3>Skill Match</h3>
+            <div id="analysis-result"></div>
+          </div>
+
+          <div class="panel">
+            <h3>Resume Summary</h3>
+            <div id="resume-result"></div>
+          </div>
+
+          <div class="panel">
+            <h3>Learning Roadmap</h3>
+            <div id="roadmap-result"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
